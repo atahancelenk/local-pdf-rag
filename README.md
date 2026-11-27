@@ -55,11 +55,19 @@ Uygulamada `llama3.2:3b` veya `qwen2.5:7b` seçerseniz o modeli de `ollama pull 
 
 Streamlit'in terminalde gösterdiği yerel adresi tarayıcıda açın. Sol menüden PDF dosyalarını seçin, **PDF'leri İşle ve İndeksle** düğmesine basın, ardından soru sorun. Embedding modelini değiştirirseniz PDF'leri yeniden indeksleyin. Sohbet modelini sorular arasında değiştirebilirsiniz.
 
+## Koleksiyonlarla çalışma
+
+Önce **Koleksiyonlar → Oluştur** sekmesinde `A Konusu` ve `B Konusu` gibi adlar oluşturun. PDF yüklerken **Yüklenecek PDF'lerin koleksiyonu** listesinden uygun koleksiyonu seçin. Aynı PDF'yi başka bir koleksiyon seçerek tekrar yüklerseniz embedding yeniden hesaplanmaz; kayıtlı dosya yeni koleksiyona taşınır.
+
+**Kaydedilmiş dosyalar** bölümü yalnızca PDF adlarını gösterir. Önceden indekslenmiş PDF'ler **Genel** koleksiyonundadır. Bunları yeniden yüklemeden taşımak için **Koleksiyonlar → Düzenle / Sil** sekmesinde PDF'yi ve hedef koleksiyonu seçip **PDF'yi Taşı** düğmesine basın. Aynı sekmede koleksiyon adını değiştirebilir veya koleksiyonu silebilirsiniz. Koleksiyonu silmek PDF indekslerini silmez; içindeki PDF'ler **Genel**'e taşınır.
+
+Soru sormadan önce **Soru için koleksiyon** listesinden bir koleksiyon veya **Tümü** seçin. Belirli bir koleksiyon seçildiğinde arama yalnızca o koleksiyonun PDF indekslerinde yapılır. **Tümü** bütün kayıtlı PDF'lerde arar; PDF yükleme hedefi değildir. Koleksiyon adları ve atamalar yerel olarak saklanır; uygulamayı tekrar açınca korunur.
+
 ## Nasıl çalışır?
 
 1. PDF sayfalarından seçilebilir metin çıkarılır.
 2. Metin, örtüşen küçük parçalara bölünür.
-3. `bge-m3` gibi bir Ollama embedding modeli parçaları vektörlere dönüştürür; FAISS bu vektörleri oturum belleğinde tutar.
+3. `bge-m3` gibi bir Ollama embedding modeli parçaları vektörlere dönüştürür; FAISS indeksleri yerel `data/indexes/` klasörüne PDF başına kaydedilir.
 4. Soruyla ilgili parçalar bulunur ve seçilen Ollama sohbet modeline bağlam olarak verilir.
 5. Yanıtla birlikte bulunan parçaların dosya adı, sayfa numarası ve kısa alıntıları gösterilir.
 
@@ -69,14 +77,17 @@ Gösterilen kaynaklar aramada bulunan parçalardır; model yanıtındaki her ifa
 
 Kodda harici bir AI API'sine doğrudan çağrı yoktur. PDF'ler tarayıcıdan yerel Streamlit sunucusuna aktarılır; embedding ve yanıt işlemleri Ollama'ya gönderilir. Gizli dosyalarla çalışırken Streamlit ve Ollama'nın kendi bilgisayarınızda çalıştığını, `OLLAMA_HOST` gibi ayarların uzak bir sunucuyu göstermediğini kontrol edin.
 
-PDF'ler işlenirken işletim sisteminin geçici klasörüne kopyalanır. Normal işlem tamamlandığında bu kopyalar silinir; okuma sırasında hata oluşursa mevcut kod geçici dosyayı temizleyemeyebilir. İndeks kalıcı olarak kaydedilmez; uygulama oturumu bittiğinde yeniden oluşturulması gerekir.
+PDF'ler işlenirken bellekte okunur. Çıkarılan metin parçaları ve arama indeksleri yerel `data/indexes/` klasöründe saklanır; orijinal PDF bu klasöre kopyalanmaz. Uygulamayı yeniden açınca kaydedilen indeksler yüklenir. Bu klasörde PDF metni bulunduğu için bilgisayarınıza erişimi olan kişilerden koruyun ve GitHub'a yüklemeyin (`.gitignore` bunu dışlar).
+
+Kaydedilen indeksleri kaldırmak için uygulamayı kapatıp `data/indexes/` klasörünü silin. Sohbet mesajları kalıcı olarak kaydedilmez.
 
 ## Bilinen sınırlar
 
 - Taranmış veya yalnızca görsel içeren PDF'ler için OCR yoktur; seçilebilir metin gerekir.
-- Boş metin içeren PDF'lerde indeksleme hatası görülebilir.
+- Boş metin içeren PDF'ler indekslenmez; OCR gerektiren dosyalar için uyarı gösterilir.
 - Büyük dosyalar veya çok sayıda PDF daha fazla RAM ve işlem süresi gerektirir.
-- Yeni bir indeks oluşturmak önceki indeksi ve sohbet geçmişini değiştirir. **Sohbeti Temizle** yalnızca mesajları temizler.
+- Tamamlanan PDF'ler tek tek kaydedilir. Bir dosyada işlem kesilirse daha önce kaydedilenler korunur; aynı dosyalar tekrar seçildiğinde kayıtlı olanlar atlanır.
+- Embedding modeli değişirse o model için ayrı indeks oluşturulur. **Sohbeti Temizle** yalnızca mesajları temizler.
 - Yanıt kalitesi metin çıkarma, arama sonuçları ve seçilen modelin kapasitesine bağlıdır.
 
 ## Sorun giderme
