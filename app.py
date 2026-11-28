@@ -66,7 +66,7 @@ with st.sidebar:
     if st.session_state.indexed_files:
         with st.expander("Kaydedilmiş dosyalar"):
             for item in st.session_state.indexed_files:
-                st.text(item["source"])
+                st.text(f"{item['source']} ({item['collection']})")
 
     available_collections = list_collections(embed_model)
     selected_collection = st.selectbox("Soru için koleksiyon", options=[ALL_COLLECTIONS, *available_collections])

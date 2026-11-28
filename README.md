@@ -59,7 +59,7 @@ Streamlit'in terminalde gösterdiği yerel adresi tarayıcıda açın. Sol menü
 
 Önce **Koleksiyonlar → Oluştur** sekmesinde `A Konusu` ve `B Konusu` gibi adlar oluşturun. PDF yüklerken **Yüklenecek PDF'lerin koleksiyonu** listesinden uygun koleksiyonu seçin. Aynı PDF'yi başka bir koleksiyon seçerek tekrar yüklerseniz embedding yeniden hesaplanmaz; kayıtlı dosya yeni koleksiyona taşınır.
 
-**Kaydedilmiş dosyalar** bölümü yalnızca PDF adlarını gösterir. Önceden indekslenmiş PDF'ler **Genel** koleksiyonundadır. Bunları yeniden yüklemeden taşımak için **Koleksiyonlar → Düzenle / Sil** sekmesinde PDF'yi ve hedef koleksiyonu seçip **PDF'yi Taşı** düğmesine basın. Aynı sekmede koleksiyon adını değiştirebilir veya koleksiyonu silebilirsiniz. Koleksiyonu silmek PDF indekslerini silmez; içindeki PDF'ler **Genel**'e taşınır.
+**Kaydedilmiş dosyalar** bölümü PDF adını ve yanındaki parantezde koleksiyonunu gösterir. Önceden indekslenmiş PDF'ler **Genel** koleksiyonundadır. Bunları yeniden yüklemeden taşımak için **Koleksiyonlar → Düzenle / Sil** sekmesinde PDF'yi ve hedef koleksiyonu seçip **PDF'yi Taşı** düğmesine basın. Aynı sekmede koleksiyon adını değiştirebilir veya koleksiyonu silebilirsiniz. Koleksiyonu silmek PDF indekslerini silmez; içindeki PDF'ler **Genel**'e taşınır.
 
 Soru sormadan önce **Soru için koleksiyon** listesinden bir koleksiyon veya **Tümü** seçin. Belirli bir koleksiyon seçildiğinde arama yalnızca o koleksiyonun PDF indekslerinde yapılır. **Tümü** bütün kayıtlı PDF'lerde arar; PDF yükleme hedefi değildir. Koleksiyon adları ve atamalar yerel olarak saklanır; uygulamayı tekrar açınca korunur.
 
